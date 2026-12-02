@@ -9,7 +9,7 @@ int erroId = 0; // 0: sem erro;
                 // 2: lista vazia;
                 // 3: posição inválida
 
-typedef int TipoItem;
+typedef char* TipoItem;
 
 typedef struct NODO {
     TipoItem valor;
@@ -139,7 +139,7 @@ void inserirPosicao(ListaEncadeada *lista, TipoItem valor, int posicao){
 TipoItem removerFim(ListaEncadeada *lista) {
 	if (lista == NULL || vazia(lista)) {
 		erroId = 2;
-		return 1;
+		return NULL;
 	}
 
 	Nodo *remover = lista->ultimo;
@@ -169,7 +169,7 @@ TipoItem removerFim(ListaEncadeada *lista) {
 TipoItem removerInicio(ListaEncadeada *lista) {
     if (lista == NULL || vazia(lista)) {
         erroId = 2;
-        return 1;
+        return NULL;
     }
 
     Nodo *remover = lista->primeiro;
@@ -213,14 +213,14 @@ TipoItem removerPosicao(ListaEncadeada *lista, int posicao){
     }
     else {
         erroId = 3;
-        return 0;
+        return NULL;
     }
 }
 
 TipoItem obterInicio(ListaEncadeada *lista){
     if (vazia(lista)){ 
         erroId = 2;  
-        return 0; 
+        return NULL; 
     } else 
         return lista->primeiro->valor; 
 }
@@ -228,7 +228,7 @@ TipoItem obterInicio(ListaEncadeada *lista){
 TipoItem obterFim(ListaEncadeada *lista) {
     if(vazia(lista)){
         erroId = 2;
-        return 0;
+        return NULL;
     } else
         return lista->ultimo->valor;
 }
@@ -245,7 +245,7 @@ TipoItem obterPosicao(ListaEncadeada *lista, int posicao) {
         return aux->valor;
     }
     erroId = 3;
-    return 0;
+    return NULL;
 }
 
 void destruir(ListaEncadeada **lista){
