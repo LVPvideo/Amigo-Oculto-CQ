@@ -1,7 +1,6 @@
 #ifndef LISTA_H
 #define LISTA_H
 
-#include <stdio.h>
 #include <stdlib.h>
 
 int erroId = 0; // 0: sem erro; 

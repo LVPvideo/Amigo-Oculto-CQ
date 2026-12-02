@@ -7,6 +7,8 @@
 
 #define tamanhoNome 101
 
+ListaEncadeada *criarListaDummy(ListaEncadeada *lista);
+
 int main () {
     SetConsoleOutputCP(65001); //comando pra imprimir acento
     SetConsoleCP(65001); //comando pra ler acento
@@ -16,15 +18,113 @@ int main () {
     ListaEncadeada *listaNomes = criarLista();
     char nome[tamanhoNome];
 
-    while(strcmp(nome, "0\n") != 0){
+    while(16){
+        if(strcmp(nome, "0\n") != 0){
+            if(tamanho(listaNomes) == 0){
+                puts("A lista  está vazia... dejesa encerrar o programa?\n        S / N");
+                char resposta;
+
+                while(1){
+                scanf("%c", &resposta);
+                    if(resposta == 'S' || resposta == 's')
+                        return 0;
+                    else if (resposta == 'N' && resposta == 'n')
+                        break;
+                    puts("Não entendi...\nDeseja encerrar o programa?\n        S / N");
+                }
+            } else if (tamanho(listaNomes) == 1) {
+                puts("Só uma pessoa? Chama seus amigos uai\n...O que? você... não tem? uh...\n\nDejesa adicionar mais pessoas?\n        S / N");
+                char resposta;
+                while(1){
+                scanf("%c", &resposta);
+                    if(resposta == 'S' || resposta == 's')
+                        break;
+                    else if (resposta == 'N' && resposta == 'n')
+                        return 1; //não ter amigos é um problema :P
+                    puts("Uh... Não entendi...\nDeseja Adicionar mais pessoas?\n        S / N");
+                }
+            } else if(tamanho(listaNomes) == 2) {
+                puts("Você realmente acha que vai dar certo com duas pessoas?\n......\n\nDejesa adicionar mais pessoas?\n        S / N");
+                char resposta;
+                while(1){
+                scanf("%c", &resposta);
+                    if(resposta == 'S' || resposta == 's')
+                        break;
+                    else if (resposta == 'N' && resposta == 'n'){
+                        puts("...Você realmente quer jogar com duas pessoas?\n     S / N");
+                        char respostinha;
+                        while(1){
+                            scanf("%c", &respostinha);
+                            if(respostinha == 'S' || respostinha == 's'){
+                                puts("Tem doido pra tudo, né");
+                                break;
+                            }
+                            else if (respostinha == 'N' && respostinha == 'n'){
+                                puts("ata");
+                                return 0;
+                            }
+                            puts("Uh... Não entendi...\nDeseja Adicionar mais pessoas?\n        S / N");
+                        }
+                    }
+                    puts("Uh... Não entendi...\nDeseja Adicionar mais pessoas?\n        S / N");
+                }
+            }
+        } else {
+            puts("Essas serão as pessoas que anotei até agora:");
+            for(int i = 0; i < tamanho(listaNomes); i++){
+                // strcpy(nome, obterPosicao(listaNomes, i));
+                printf("%s\n", obterPosicao(listaNomes, i));
+            } puts("\nDeseja adicionar mais uma pessoa?\n       S / N");
+            char resposta;
+            while(1){
+                scanf("%c", &resposta);
+                    if(resposta == 'S' || resposta == 's')
+                        break;
+                    else if (resposta == 'N' && resposta == 'n')
+                        goto sorteio;
+                    puts("Não entendi...\nDeseja encerrar o programa?\n        S / N");
+                }
+        }
+        
         fgets(nome, tamanhoNome, stdin); //variável para armazenar, tamanho max da string, de onde vai ler
         inserirFim(listaNomes, nome);
     }
+
+    
+
+    sorteio:
+        criarListaDummy(listaNomes);
+
+        for(int i = 0; i < tamanho(listaNomes); i++){
+                printf("%2d - %s\n", i, obterPosicao(listaNomes, i));
+            }
+    
+        puts("Digite apenas o número que vem à esquerda do SEU nome.");
+        int numeroPessoa;
+
 
     /* printf("%s", nome); */
 
     return 0;
 }
+
+ListaEncadeada *criarListaDummy(ListaEncadeada *lista){
+    ListaEncadeada *listaDummy = criarLista();
+    for(int i = 0; i < tamanho(lista); i++){
+        if(i == 0)
+            inserirInicio(listaDummy, obterInicio(lista)); 
+        else if(i == tamanho(lista) - 1)
+            inserirFim(listaDummy, obterFim(lista)); 
+        else if(i > 0 && i < tamanho(lista)){
+            Nodo *aux = lista->primeiro;
+            for(int a = 1; a < i; i++)
+                aux = aux->proximo;
+            inserirFim(listaDummy, aux->valor);
+        }
+    }
+    return listaDummy;
+} //parece dar certo, testa aí que eu agora tenho que dormir
+  // só não compila por causa de uma variável não utilizada
 
 
 /* Comandos para comentar:
